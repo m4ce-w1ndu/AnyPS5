@@ -479,6 +479,7 @@ def main():
                 for name, image, error in invalid_cases_windows(sce):
                     result, artifact, output = convert(f"{sce}-{name}", "windows", image)
                     assert result.returncode == 2 and error in result.stderr, (sce, name, result.stderr)
+                    assert f"Input: {output.parent / 'sce_module' / 'module.prx'}" in result.stderr.splitlines(), (sce, name, result.stderr)
                     assert not artifact.exists() and not output.exists(), name
             if "linux" in systems:
                 strtab, value = (0x61000035, 0) if sce else (5, 0x2200)
